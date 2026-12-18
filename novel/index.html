@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>365 DAYS — Every day, I choose you.</title>
+  <meta name="description" content="365 DAYS — A digital memory book of our love story, our novel, and our memories." />
+
+  <!-- Google Fonts: Cormorant Garamond, Lora, Caveat, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient grain & soft bokeh layer -->
+  <div class="ambient-overlay" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       LANDING PAGE (OPENING SCREEN)
+  ========================================================== -->
+  <section id="landing-screen" class="landing-screen is-active" aria-label="Opening Screen">
+    <div class="landing-bg">
+      <img
+        src="images/wallpaper.jpeg"
+        alt=""
+        class="landing-bg-img"
+        onerror="this.style.display='none'"
+      />
+      <div class="landing-bg-scrim"></div>
+    </div>
+
+    <div class="landing-content">
+      <p class="landing-eyebrow"> Memory Book</p>
+      <h1 class="landing-title">365 DAYS</h1>
+      <p class="landing-subtitle">"Every day, I choose you."</p>
+
+      <div class="landing-divider" aria-hidden="true">
+        <span>billy</span>
+        <span class="divider-heart">♡</span>
+        <span>april</span>
+      </div>
+
+      <button id="open-story-btn" class="btn-open-story" type="button">
+        <span>OPEN OUR STORY ♡</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN APPLICATION SHELL (HIDDEN UNTIL OPENED)
+  ========================================================== -->
+  <div id="main-app" class="main-app is-hidden" aria-hidden="true">
+    <!-- Top Navigation -->
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="brand-logo" type="button" data-nav="home" aria-label="365 DAYS Home">
+          <span class="brand-title">365 DAYS</span>
+          <span class="brand-sub">Our Digital Keepsake</span>
+        </button>
+
+        <nav class="main-nav" aria-label="Main Navigation">
+          <button class="nav-link is-active" type="button" data-nav="home">HOME</button>
+          <button class="nav-link" type="button" data-nav="novel">OUR NOVEL</button>
+          <button class="nav-link" type="button" data-nav="memories">OUR MEMORIES</button>
+          <button class="nav-link" type="button" data-nav="about">ABOUT US</button>
+        </nav>
+
+        <button
+          id="mobile-menu-toggle"
+          class="mobile-menu-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown Nav -->
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation">
+        <button class="nav-link is-active" type="button" data-nav="home">HOME</button>
+        <button class="nav-link" type="button" data-nav="novel">OUR NOVEL</button>
+        <button class="nav-link" type="button" data-nav="memories">OUR MEMORIES</button>
+        <button class="nav-link" type="button" data-nav="about">ABOUT US</button>
+      </nav>
+    </header>
+
+    <!-- Page Views Container -->
+    <main class="app-main">
+      <!-- ==================== HOME VIEW ==================== -->
+      <section id="view-home" class="page-view is-active" aria-labelledby="home-heading">
+        <div class="home-hero">
+          <div class="home-hero-card">
+            <span class="section-kicker">Welcome to Our Story</span>
+            <h2 id="home-heading" class="home-title">365 DAYS</h2>
+            <p class="home-quote">"Every day, I choose you."</p>
+            <p class="home-intro">
+              Ini perjuangan aku yang pernah gagal buat dapetin kamu, akhirnya aku bisa dapetin kamu dengan waktu yang panjang.
+            </p>
+
+            <div class="home-actions">
+              <button class="btn-primary" type="button" data-nav="novel">
+                Read Our Novel
+              </button>
+              <button class="btn-secondary" type="button" data-nav="memories">
+                View Our Memories
+              </button>
+            </div>
+          </div>
+
+          <div class="home-timeline-preview">
+            <div class="timeline-card">
+              <span class="timeline-date">07 Dec 2025</span>
+              <h3>Pertemuan Pertama</h3>
+              <p>First aku ketemu kamu rasanya kayak mimpii.</p>
+            </div>
+            <div class="timeline-card">
+              <span class="timeline-date">2026</span>
+              <h3>Bertemu Lagi</h3>
+              <p>Akhirnya kita bertemuu againn.</p>
+            </div>
+            <div class="timeline-card">
+              <span class="timeline-date">07 Sep 2026</span>
+              <h3>Kamu jadi pacarr akuu</h3>
+              <p>Akhirnya kita jadi pasangan.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== OUR NOVEL VIEW ==================== -->
+      <section id="view-novel" class="page-view" aria-labelledby="novel-heading">
+        <div class="section-header">
+          <span class="section-kicker">Digital Novel</span>
+          <h2 id="novel-heading" class="section-title">OUR NOVEL</h2>
+          <p class="section-desc">Delapan bab perjalanan yang ditulis oleh waktu dan perasaan kita.</p>
+        </div>
+
+        <div class="novel-layout">
+          <!-- Chapter Selector Bar -->
+          <div class="novel-toc-bar">
+            <label for="chapter-select" class="toc-label">Daftar Bab:</label>
+            <select id="chapter-select" class="chapter-select" aria-label="Pilih Bab Novel"></select>
+          </div>
+
+          <!-- Digital Book Container -->
+          <div class="book-stage">
+            <article id="book-page" class="book-page" aria-live="polite">
+              <div class="book-spine" aria-hidden="true"></div>
+              <div class="book-page-inner">
+                <header class="chapter-header">
+                  <span id="chapter-badge" class="chapter-badge">Chapter I</span>
+                  <span id="chapter-date" class="chapter-date"></span>
+                  <h3 id="chapter-title" class="chapter-title"></h3>
+                </header>
+
+                <div id="chapter-body" class="chapter-body"></div>
+
+                <footer class="chapter-footer">
+                  <span class="chapter-ornament" aria-hidden="true">✦</span>
+                  <span id="page-number" class="page-number">Page 1 of 8</span>
+                </footer>
+              </div>
+            </article>
+          </div>
+
+          <!-- Book Navigation Controls -->
+          <div class="novel-controls">
+            <button id="prev-chapter-btn" class="btn-book-nav" type="button">
+              ← Previous Chapter
+            </button>
+            <button id="next-chapter-btn" class="btn-book-nav" type="button">
+              Next Chapter →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== OUR MEMORIES VIEW ==================== -->
+      <section id="view-memories" class="page-view" aria-labelledby="memories-heading">
+        <div class="section-header">
+          <span class="section-kicker">Scrapbook &amp; Polaroid Gallery</span>
+          <h2 id="memories-heading" class="section-title">OUR MEMORIES</h2>
+          <p class="section-desc">Potongan momen yang ingin selalu kita ingat, tersimpan rapi di sini.</p>
+        </div>
+
+        <div id="memories-grid" class="memories-grid" aria-live="polite"></div>
+      </section>
+
+      <!-- ==================== ABOUT US VIEW ==================== -->
+      <section id="view-about" class="page-view" aria-labelledby="about-heading">
+        <div class="about-stage">
+          <div class="floating-petals" aria-hidden="true">
+            <span>♡</span>
+            <span>✦</span>
+            <span>♡</span>
+            <span>✦</span>
+            <span>♡</span>
+            <span>✦</span>
+          </div>
+
+          <div class="about-card">
+            <span class="section-kicker">Epilogue</span>
+            <h2 id="about-heading" class="about-title">MY LAST CHAPTER</h2>
+            <div class="about-divider" aria-hidden="true">
+              <span></span>
+              <span class="divider-heart">♡</span>
+              <span></span>
+            </div>
+            <blockquote class="about-message">
+              "Out of all the people in this world, I would still choose you."
+            </blockquote>
+            <p class="about-signature">— Forever &amp; Always, 365 DAYS</p>
+
+            <button class="btn-primary about-home-btn" type="button" data-nav="home">
+              ← Kembali ke Halaman Utama
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         MINIMALIST MUSIC PLAYER (SINGLE AUDIO CONTROLLER)
+    ========================================================== -->
+    <aside id="music-player" class="music-player" aria-label="Music Player">
+      <div class="player-equalizer" id="player-equalizer" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div class="player-info">
+        <span class="player-label">Now Playing</span>
+        <span id="player-track-name" class="player-track-name">Siap Memutar Musik</span>
+      </div>
+
+      <div class="player-controls">
+        <button
+          id="player-play-btn"
+          class="player-btn"
+          type="button"
+          aria-label="Play or Pause music"
+          title="Play / Pause"
+        >
+          <svg id="icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <svg id="icon-pause" class="is-hidden" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+          </svg>
+        </button>
+
+        <button
+          id="player-mute-btn"
+          class="player-btn"
+          type="button"
+          aria-label="Mute or Unmute music"
+          title="Mute / Unmute"
+        >
+          <svg id="icon-unmuted" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+          </svg>
+          <svg id="icon-muted" class="is-hidden" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" />
+          </svg>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       LIGHTBOX MODAL FOR OUR MEMORIES
+  ========================================================== -->
+  <div
+    id="lightbox-modal"
+    class="lightbox-modal is-hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-caption"
+  >
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Tutup Lightbox">
+        ✕
+      </button>
+
+      <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="Foto Sebelumnya">
+        ‹
+      </button>
+
+      <figure class="lightbox-figure">
+        <div class="lightbox-img-wrap">
+          <img id="lightbox-img" src="" alt="" />
+        </div>
+        <figcaption class="lightbox-meta">
+          <span id="lightbox-date" class="lightbox-date"></span>
+          <h3 id="lightbox-caption" class="lightbox-caption"></h3>
+          <p id="lightbox-desc" class="lightbox-desc"></p>
+        </figcaption>
+      </figure>
+
+      <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button" aria-label="Foto Berikutnya">
+        ›
+      </button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/novel-data.js"></script>
+  <script src="js/memories-data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
